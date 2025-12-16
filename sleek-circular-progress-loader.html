@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Sleek Circular Progress Loader</title>
+<style>
+  :root{--bg:#070a10;--text:#eef2ff;--muted:rgba(238,242,255,.72);--border:rgba(255,255,255,.10);--a:#3b82f6;--y:#FFD100;}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:
+    radial-gradient(1100px 700px at 12% 10%, rgba(59,130,246,.18), transparent 60%),
+    radial-gradient(900px 600px at 88% 20%, rgba(255,209,0,.10), transparent 55%),
+    linear-gradient(180deg,#04060b,var(--bg));color:var(--text);font-family:system-ui,Segoe UI,Roboto,Arial}
+  .stage{width:min(820px,92vw);padding:28px;border-radius:26px;border:1px solid var(--border);
+    background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));box-shadow:0 30px 90px rgba(0,0,0,.55);backdrop-filter:blur(10px)}
+  h1{margin:0 0 6px;font-size:22px}
+  .sub{margin:0 0 16px;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:800}
+  .wrap{border-radius:22px;border:1px solid rgba(255,255,255,.10);background:rgba(0,0,0,.22);padding:26px;display:grid;place-items:center}
+  .ring{
+    width:140px;height:140px;border-radius:999px;
+    background: conic-gradient(from 0deg, var(--a), var(--y), var(--a));
+    -webkit-mask: radial-gradient(circle, transparent 58px, #000 59px);
+            mask: radial-gradient(circle, transparent 58px, #000 59px);
+    animation: spin 1.0s linear infinite;
+    filter: drop-shadow(0 0 18px rgba(59,130,246,.18));
+    position:relative;
+  }
+  .ring::after{
+    content:""; position:absolute; inset:16px;
+    border-radius:999px;
+    background:rgba(0,0,0,.35);
+    border:1px solid rgba(255,255,255,.08);
+  }
+  .dot{
+    position:absolute; top:10px; left:50%;
+    width:10px; height:10px; border-radius:999px;
+    background:#FFD100;
+    transform: translateX(-50%);
+    box-shadow: 0 0 14px rgba(255,209,0,.45);
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .label{margin-top:14px;color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+  @media (prefers-reduced-motion: reduce){.ring{animation:none !important}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <h1>Sleek Circular Progress Loader</h1>
+  <div class="sub">UI & app micro-animations • clean infinite loader</div>
+
+  <div class="wrap">
+    <div class="ring" aria-label="Circular loader"><div class="dot" aria-hidden="true"></div></div>
+    <div class="label">Loading</div>
+  </div>
+</div>
+</body>
+</html>
